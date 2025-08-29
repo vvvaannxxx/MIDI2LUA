@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDI to Roblox Lua Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">MIDI to Roblox Lua Converter</h1>
+            <p class="subtitle">Convert your MIDI files to Roblox-compatible Lua scripts</p>
+        </header>
+        
+        <main class="main">
+            <div class="upload-section">
+                <div class="file-drop-zone" id="fileDropZone">
+                    <div class="drop-content">
+                        <div class="upload-icon">♪</div>
+                        <p>Drop your MIDI file here or click to browse</p>
+                        <input type="file" id="midiFileInput" accept=".mid,.midi" hidden>
+                        <button class="browse-btn" id="browseBtn">Browse Files</button>
+                    </div>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <span class="file-name" id="fileName"></span>
+                    <button class="remove-file" id="removeFile">✕</button>
+                </div>
+            </div>
+            
+            <div class="options-section">
+                <div class="option-group">
+                    <div class="toggle-option">
+                        <label class="toggle">
+                            <input type="checkbox" id="midi88Toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <div class="option-text">
+                            <span class="option-title">MIDI88 Conversion</span>
+                            <span class="option-desc">Convert to 88-key piano format</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toggle-option">
+                        <label class="toggle">
+                            <input type="checkbox" id="bpmDetectToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <div class="option-text">
+                            <span class="option-title">Auto BPM Detection</span>
+                            <span class="option-desc">Automatically detect and set tempo</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="convert-section">
+                <button class="convert-btn" id="convertBtn" disabled>
+                    <span class="btn-text">Convert to Lua</span>
+                    <div class="btn-loader" style="display: none;"></div>
+                </button>
+            </div>
+            
+            <div class="output-section" id="outputSection" style="display: none;">
+                <div class="output-header">
+                    <h3>Generated Lua Script</h3>
+                    <button class="copy-btn" id="copyBtn">
+                        <span class="copy-icon">📋</span>
+                        Copy to Clipboard
+                    </button>
+                </div>
+                <div class="output-container">
+                    <pre class="output-code" id="outputCode"></pre>
+                </div>
+                <div class="output-stats" id="outputStats"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="midi-parser.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
